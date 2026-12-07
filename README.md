@@ -10,6 +10,7 @@
 - Dokumentace rozlišuje ověřené skutečnosti od neověřených předpokladů.
 - Původní ovladač je součástí projektu `dbus-serialbattery`; tento repozitář dokumentuje jeho použití a místní úpravy.
 - Dokumentace je zatím v češtině. Anglická verze může následovat později.
+- Původní dokumentační text tohoto repozitáře je licencován pod [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE), s výjimkami uvedenými v licenčním souboru.
 
 ## Použitý hardware a software
 
@@ -149,6 +150,8 @@ Tento repozitář neobsahuje obrazy systému, osobní záložní cesty, síťov�
 
 ## Licence a autorská práva
 
-Původní projekt `dbus-serialbattery` je šířen pod GNU AGPLv3. Jeho licence a podmínky je nutné dodržet při přebírání nebo úpravách jeho zdrojového kódu. Tento repozitář primárně poskytuje vlastní dokumentaci a odkazy na upstream zdroje; neobsahuje kopii upstream ovladače.
+Původní dokumentační text tohoto repozitáře, pro který má správce repozitáře právo licenci udělit, je dostupný pod licencí [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). Tato licence dovoluje sdílení a úpravy, včetně komerčního použití, při uvedení odpovídajícího autorství, odkazu na licenci a označení provedených změn.
 
-Licence vlastního textového obsahu tohoto repozitáře bude doplněna samostatně. Do té doby se na něj nevztahuje žádné výslovné udělení licence nad rámec práv daných zákonem.
+**CC BY 4.0 se nevztahuje** na cizí zdrojový kód, upstream projekt `dbus-serialbattery`, jeho ovladač ani na další materiály třetích stran. Ty zůstávají pod vlastními licencemi a podmínkami. Viz [LICENSE](LICENSE).
+
+Původní projekt `dbus-serialbattery` je šířen pod GNU AGPLv3. Při přebírání nebo distribuci jeho zdrojového kódu je nutné dodržet jeho vlastní licenci. Tento repozitář primárně poskytuje dokumentaci a odkazy na upstream zdroje; neobsahuje kopii upstream ovladače.
