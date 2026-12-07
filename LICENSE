@@ -1,0 +1,27 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 JanVogl55
+
+Unless a file or section states otherwise, the original documentation text in this repository is made available under the Creative Commons Attribution 4.0 International license.
+
+You are free to share and adapt the licensed material, including for commercial purposes, provided you give appropriate credit, link to the license, and indicate whether changes were made. You may not imply endorsement by the original author.
+
+Full license text (legal code):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+License summary:
+https://creativecommons.org/licenses/by/4.0/
+
+SCOPE AND EXCLUSIONS
+
+This license applies only to original documentation text in this repository for which the repository maintainer has the rights to grant this license.
+
+It does NOT apply to:
+- Third-party source code, including the dbus-serialbattery project and its XDZN BLE driver. Such material remains subject to its own license, including GNU AGPLv3 where applicable.
+- Third-party projects, documentation, trademarks, logos, product names, or other materials referenced or linked from this repository.
+- Names, marks, and branding of Victron, Humsienk, XDZN, WattCycle, Raspberry Pi, or other third parties.
+- Any material explicitly identified as belonging to another author or project.
+
+Where third-party material is included or referenced, consult its original source and applicable license. No rights beyond those granted by the relevant rights holder are implied.
+
+This notice is not legal advice. The complete CC BY 4.0 legal code linked above governs the licensed documentation material.
