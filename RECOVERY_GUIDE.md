@@ -175,21 +175,38 @@ Jako krajní možnost lze zvážit obnovení kompletního obrazu microSD. Obraz 
 
 Obraz zapisujte pouze na správně identifikovanou microSD, mimo běžící Raspberry Pi. Po obnovení bude nutné znovu provést aktualizace a obnovit novější integraci podle ověřených záloh.
 
-## 7. Doporučené doplnění záloh po V4
+## 7. Doplňková záloha V4 – 28. 12. 2026
 
-Protože původní zálohy ovladače na NASu a Kingstonu pocházejí ze 6. 12., je potřeba vytvořit novou sadu po V4. Před kopírováním ověřte, že zdrojový soubor na Raspberry Pi je skutečně aktuální a funkční.
+Po nasazení a provozním ověření V4 byla dne 28. 12. 2026 vytvořena doplňková záloha aktuální konfigurace Raspberry Pi 4. Záloha obsahuje zejména:
 
-Doporučená nová sada:
+- aktivní ovladač `dbus-serialbattery/bms/xdzn_ble.py` (V4),
+- soukromý `dbus-serialbattery/config.ini`,
+- startovací soubory `rcS.local` a `rc.local`,
+- soubory konfigurace a startu `dbus-serialbattery`,
+- konfiguraci a vlastní změny `overlay-fs`, včetně relevantních souborů `upper`,
+- adresář `SetupHelper`.
 
-- aktuální `bms/xdzn_ble.py` z Raspberry Pi po V4,
-- soukromá kopie `config.ini` uložená pouze na zabezpečeném úložišti,
-- aktuální startovací soubory `/data/rcS.local` a `/data/rc.local`,
-- aktuální konfigurace overlay-fs a relevantní vlastní soubory `upper`,
-- nový doplňkový archiv bez pracovních adresářů `merged` a `work`,
-- kontrolní součet SHA-256 pro nové soubory a archiv,
-- případně nový kompletní obraz microSD po ověření, že systém běží správně.
+Pracovní adresáře overlay-fs `merged` a `work` do zálohy zahrnuty nejsou.
 
-Udržujte alespoň dvě nezávislé kopie: NAS a odpojitelný USB disk. Po kopírování porovnejte kontrolní součty. Kingston USB odpojujte bezpečně.
+### Umístění kopií
+
+Záloha je uložena na dvou soukromých úložištích:
+
+1. **Kingston USB** – v adresáři `Zaloha-VenusOS/V4-doplnkova-zaloha-2026-12-28/`.
+2. **NAS na Orange Pi** – v adresáři `Zaloha-VenusOS/V4-doplnkova-zaloha-2026-12-28/`.
+
+Na obou úložištích je také archiv `V4-doplnkova-zaloha-2026-12-28.tar.gz`. Na NASu je archiv navíc rozbalen do stejnojmenného adresáře.
+
+### Ověření integrity
+
+- Archiv na Kingston USB a archiv na NAS mají shodný SHA-256:
+  `936c1176f5cad11a11f5181493af408ea9c1fbfbfbaf36041a02e9b14ffb1508`.
+- Archiv byl otestován příkazem `tar -tzf` a byl čitelný.
+- Po rozbalení na NAS byly všechny soubory ověřeny příkazem `sha256sum -c SHA256SUMS.txt`; všechny kontroly skončily výsledkem `OK`.
+
+Soubor `config.ini` obsahuje soukromé nastavení a je uložen pouze na těchto privátních úložištích. **Není součástí veřejného repozitáře.** Veřejná dokumentace neuvádí interní síťové adresy, Bluetooth MAC adresu ani přístupové údaje.
+
+Tato sada představuje ověřenou doplňkovou zálohu konfigurace po V4. Nejde o nový kompletní obraz microSD a úplná obnova systému z této sady nebyla prakticky otestována.
 
 ## 8. Záznam obnovy
 
