@@ -9,7 +9,7 @@
 - Praktické ověření na konkrétní sestavě je popsáno níže.
 - Dokumentace rozlišuje ověřené skutečnosti od neověřených předpokladů.
 - Původní ovladač je součástí projektu `dbus-serialbattery`; tento repozitář dokumentuje jeho použití a místní úpravy.
-- Dokumentace je zatím v češtině. Anglická verze může následovat později.
+- Česká dokumentace je v tomto souboru; anglická verze je v [README.en.md](README.en.md).
 - Původní dokumentační text tohoto repozitáře je licencován pod [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE), s výjimkami uvedenými v licenčním souboru.
 
 ## Použitý hardware a software
@@ -120,6 +120,16 @@ Při porovnání aktuálního souboru `xdzn_ble.py` se zálohou před úpravami 
 První tři změny upravují záložní výchozí hodnotu pro sestavu 300 Ah, pokud BMS neposkytne `design_capacity`. Skutečná kapacita se dále může načítat z dat BMS. Čtvrtá změna sjednocuje název atributu s rozhraním používaným společnou třídou baterie v `dbus-serialbattery`.
 
 Podrobnosti jsou v [CHANGES.md](CHANGES.md).
+
+## Stabilita po nasazení V4
+
+Dne 16. 12. 2026 byla nasazena lokální verze V4 ovladače. Kontrola aktuálního souboru `bms/xdzn_ble.py` dne 28. 12. potvrdila počítadlo neúspěšných připojení, plánování opakovaného připojení, obnovu po chybách komunikace a reset počítadla po úspěšné komunikaci. Potvrzeno bylo také přiřazení zbývající kapacity do `capacity_remain` a výchozí kapacita 300 Ah.
+
+Od nasazení V4 uživatel nepozoroval výpadek dostupnosti živých dat BMS ve Venus OS. Dne 28. 12. 2026 byl proces ovladače spuštěný a živé hodnoty baterie byly ve Venus OS dostupné.
+
+Log služby obsahoval 19. 12. krátké komunikační chyby (Broken pipe a timeout při čtení DP140), po kterých následovala zpráva `Battery reconnected`. Nelze tedy tvrdit, že se nevyskytují žádné přechodné chyby. Log se naposledy změnil 19. 12.; z něj proto nelze vyhodnotit případná pozdější varování. Dosavadní výsledek je příznivý, nejde však o dlouhodobý statistický test stability.
+
+Podrobnosti: [CHANGES.md](CHANGES.md) a [BLUETOOTH_DIAGNOSTICS.md](BLUETOOTH_DIAGNOSTICS.md).
 
 ## Bluetooth a CRC diagnostika
 
