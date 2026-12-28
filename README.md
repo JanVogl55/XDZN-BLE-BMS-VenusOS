@@ -145,7 +145,7 @@ V testované instalaci Venus OS 3.86 byly nalezeny soubory a registrace pluginu 
 
 ## Zálohování a obnova
 
-Před zásahy do systému byly vytvářeny zálohy obrazu microSD a doplňkový archiv souvisejících souborů. Integrace a její úpravy je vhodné zálohovat před aktualizací nebo změnou konfigurace.
+Podrobný postup kontrol, diagnostiky a cílené obnovy je v [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md). Původní inventář záloh z prosince 2026 rozlišuje starší kopie před V4 od novějšího ovladače; kopie z 6. 12. nejsou zálohou V4. Před zásahy do systému vytvářejte aktuální zálohy a ověřujte jejich kontrolní součty.
 
 Tento repozitář neobsahuje obrazy systému, osobní záložní cesty, síťové adresy, Bluetooth MAC adresu, sériová čísla ani jiné přístupové údaje.
 
