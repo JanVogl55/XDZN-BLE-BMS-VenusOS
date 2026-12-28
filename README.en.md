@@ -106,7 +106,7 @@ See [BLUETOOTH_DIAGNOSTICS.en.md](BLUETOOTH_DIAGNOSTICS.en.md).
 
 ## Recovery and backup guide
 
-See [RECOVERY_GUIDE.en.md](RECOVERY_GUIDE.en.md) for the diagnostic checklist, recovery precautions, and dated backup inventory. The driver copies dated 6 December 2026 predate V4 and must not be treated as V4 backups.
+See [RECOVERY_GUIDE.en.md](RECOVERY_GUIDE.en.md) for the diagnostic checklist, recovery precautions, and dated backup inventory. A supplemental post-V4 configuration backup was created and checksum-verified on 28 December 2026. The archive and extracted copy are stored on a private NAS and Kingston USB drive. The backup also contains the private `config.ini`, so it is not published in this repository. See the recovery guide for its relative locations and verification details.
 
 ## GUI, backups, and limitations
 
