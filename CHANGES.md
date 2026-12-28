@@ -37,3 +37,20 @@ V ověřené společné implementaci metoda `get_capacity_remain()` vrací `capa
 ## Původ a poděkování
 
 Ovladač XDZN/WattCycle BLE je součástí upstream projektu `dbus-serialbattery`. Hlavička lokálního souboru odkazuje na `@qume` jako autora reverse engineeringu BLE protokolu. Původní hlavička uvádí jako testované zařízení WattCycle Mini Smart BMS 314 Ah. Zde popsaná sestava používá Humsienk 300 Ah.
+
+
+## Verze V4 – obnova BLE komunikace (nasazena 16. 12. 2026)
+
+V4 rozšířila lokální úpravy o odolnější obnovu BLE spojení. Kontrola instalovaného souboru dne 28. 12. 2026 potvrdila:
+
+- počítadlo neúspěšných pokusů `_reconnect_failures`,
+- plánování opakovaného připojení pomocí `_schedule_reconnect()`,
+- vyvolání obnovy spojení při chybách komunikace,
+- vynulování počítadla po úspěšné komunikaci,
+- zacházení s opakovanými chybami při čtení dat BMS.
+
+### Dosavadní provozní výsledek
+
+Od nasazení V4 dne 16. 12. 2026 uživatel nepozoroval výpadek dostupnosti živých dat ve Venus OS. Dne 28. 12. byl proces ovladače spuštěný a živá data byla dostupná.
+
+Log zaznamenal 19. 12. krátké chyby BLE (Broken pipe a timeout DP140), po kterých následovalo `Battery reconnected`. Komunikace se v tomto zaznamenaném případě obnovila; nelze ale tvrdit, že od nasazení nenastala žádná přechodná chyba. Log se naposledy změnil 19. 12., takže z něj nelze vyhodnotit případná pozdější varování. Jde o průběžné pozorování, nikoli dlouhodobý test stability.
