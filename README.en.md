@@ -104,6 +104,10 @@ Repeated CRC parsing errors and `failed to parse analog data` messages were obse
 
 See [BLUETOOTH_DIAGNOSTICS.en.md](BLUETOOTH_DIAGNOSTICS.en.md).
 
+## Recovery and backup guide
+
+See [RECOVERY_GUIDE.en.md](RECOVERY_GUIDE.en.md) for the diagnostic checklist, recovery precautions, and dated backup inventory. The driver copies dated 6 December 2026 predate V4 and must not be treated as V4 backups.
+
 ## GUI, backups, and limitations
 
 GUIv2 registration and QML source files were found on the tested Venus OS 3.86 installation. Their presence does not prove that every page loaded in every UI session.
