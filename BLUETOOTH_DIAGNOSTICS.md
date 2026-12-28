@@ -45,6 +45,14 @@ Dne 7. 12. 2026 byl v aktuálním logu nalezen větší počet hlášení CRC mi
 
 Při následném odečtu D-Bus byla služba připojena a poskytovala mimo jiné napětí, proud, SOC a napětí jednotlivých článků.
 
+## Stav po nasazení V4 (16.–28. 12. 2026)
+
+V4 byla nasazena 16. 12. 2026. Při kontrole 28. 12. bylo potvrzeno, že proces `dbus-serialbattery` běží, instalovaný soubor obsahuje plánování opakovaného připojení a související logiku obnovy a uživatel má ve Venus OS dostupná živá data. Od nasazení V4 uživatel nepozoroval výpadek jejich dostupnosti.
+
+Log služby se naposledy změnil 19. 12. a obsahoval krátké chyby `Broken pipe` a timeout při čtení DP140; následovala zpráva `Battery reconnected`. To dokládá přechodnou chybu a následné obnovení komunikace, nikoli trvalý výpadek. Protože se log po 19. 12. neaktualizoval, nelze z něj potvrdit, zda později nastala další varování.
+
+Dosavadní výsledek V4 je příznivý, ale nejde o dlouhodobě statisticky vyhodnocený test stability.
+
 ## Co zůstává neznámé
 
 - Příčina přerušovaných CRC mismatch nebyla určena.
@@ -58,4 +66,4 @@ V tomto repozitáři nejsou zveřejněny Bluetooth MAC adresy, sériová čísla
 
 ## Závěr
 
-Integrace na popsané sestavě dokáže navázat BLE spojení a poskytovat živá data BMS. Současně byly pozorovány přerušované chyby CRC a nejméně jeden případ ukončení a následného obnovení služby. Příčina těchto chyb zůstává otevřeným bodem pro další diagnostiku.
+Integrace na popsané sestavě dokáže navázat BLE spojení a poskytovat živá data BMS. Před nasazením V4 byly pozorovány přerušované chyby CRC a nejméně jeden případ ukončení a následného obnovení služby. Po nasazení V4 uživatel nepozoroval výpadek dostupnosti živých dat; log z 19. 12. přesto zachytil přechodné chyby BLE a následné obnovení spojení. Příčina těchto chyb zůstává neobjasněná.
