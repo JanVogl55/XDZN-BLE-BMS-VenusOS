@@ -175,21 +175,38 @@ As a last resort, consider restoring a complete microSD image. The `VenusOS-fina
 
 Write the image only to a correctly identified microSD card, outside the running Raspberry Pi. After restoring it, updates and the newer integration must be applied again using verified backups.
 
-## 7. Recommended post-V4 backup set
+## 7. Supplemental V4 backup – 28 December 2026
 
-Because the original driver backups on the NAS and Kingston date from 6 December, create a new backup set after V4. First verify that the source file on the Raspberry Pi is the current working version.
+After V4 was deployed and operationally checked, a supplemental backup of the current Raspberry Pi 4 configuration was created on 28 December 2026. It includes, in particular:
 
-Recommended set:
+- the active V4 driver at `dbus-serialbattery/bms/xdzn_ble.py`,
+- the private `dbus-serialbattery/config.ini`,
+- startup files `rcS.local` and `rc.local`,
+- dbus-serialbattery startup and configuration files,
+- overlay-fs configuration and custom changes, including relevant `upper` files,
+- the `SetupHelper` directory.
 
-- current `bms/xdzn_ble.py` from the Raspberry Pi after V4,
-- a private copy of `config.ini`, stored only on secure storage,
-- current `/data/rcS.local` and `/data/rc.local`,
-- current overlay-fs configuration and relevant custom `upper` files,
-- a new supplemental archive excluding the `merged` and `work` working directories,
-- SHA-256 checksums for new files and the archive,
-- optionally, a new full microSD image after confirming that the system is operating correctly.
+The overlay-fs working directories `merged` and `work` are intentionally excluded.
 
-Maintain at least two independent copies: the NAS and a removable USB drive. Compare checksums after copying. Safely eject the Kingston USB drive.
+### Backup locations
+
+Two private copies are stored on separate storage locations:
+
+1. **Kingston USB** – in `Zaloha-VenusOS/V4-doplnkova-zaloha-2026-12-28/`.
+2. **NAS on Orange Pi** – in `Zaloha-VenusOS/V4-doplnkova-zaloha-2026-12-28/`.
+
+The archive `V4-doplnkova-zaloha-2026-12-28.tar.gz` is also stored on both devices. On the NAS, the archive has additionally been extracted into the directory with the same name.
+
+### Integrity verification
+
+- The archive on Kingston USB and the archive on the NAS have the same SHA-256:
+  `936c1176f5cad11a11f5181493af408ea9c1fbfbfbaf36041a02e9b14ffb1508`.
+- The archive was tested with `tar -tzf` and was readable.
+- After extraction on the NAS, every file was checked with `sha256sum -c SHA256SUMS.txt`; all checks returned `OK`.
+
+The `config.ini` file contains private settings and is stored only on these private storage locations. **It is not included in the public repository.** This public guide does not disclose private network addresses, Bluetooth MAC addresses, or credentials.
+
+This is a verified supplemental backup of the post-V4 configuration. It is not a new full microSD image, and a complete system recovery from this backup set has not been practically tested.
 
 ## 8. Recovery record
 
