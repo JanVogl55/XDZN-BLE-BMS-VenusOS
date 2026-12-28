@@ -145,7 +145,7 @@ V testované instalaci Venus OS 3.86 byly nalezeny soubory a registrace pluginu 
 
 ## Zálohování a obnova
 
-Podrobný postup kontrol, diagnostiky a cílené obnovy je v [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md). Původní inventář záloh z prosince 2026 rozlišuje starší kopie před V4 od novějšího ovladače; kopie z 6. 12. nejsou zálohou V4. Před zásahy do systému vytvářejte aktuální zálohy a ověřujte jejich kontrolní součty.
+Podrobný postup kontrol, diagnostiky a cílené obnovy je v [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md). Dne 28. 12. 2026 byla vytvořena a kontrolními součty ověřena doplňková záloha konfigurace po V4. Archiv i rozbalená kopie jsou uloženy na soukromém NASu a Kingston USB. Záloha obsahuje také soukromý `config.ini`, proto není zveřejněna v tomto repozitáři. Podrobnosti a přesné relativní umístění jsou uvedeny v recovery návodu.
 
 Tento repozitář neobsahuje obrazy systému, osobní záložní cesty, síťové adresy, Bluetooth MAC adresu, sériová čísla ani jiné přístupové údaje.
 
